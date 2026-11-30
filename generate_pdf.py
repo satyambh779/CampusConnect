@@ -211,7 +211,7 @@ def generate_all_reports():
     pdf.cell(0, 4.5, "Submitted as an academic capstone project", align="C", new_x="LMARGIN", new_y="NEXT")
 
     # =========================================================================
-    # PAGE 2: TITLE, METADATA, EXECUTIVE SUMMARY & AI MATCHING FORMULA
+    # PAGE 2: ACADEMIC CAPSTONE FOUNDATIONS (INTRO, PROBLEM, OBJECTIVES, ENTITIES)
     # =========================================================================
     pdf.add_page()
 
@@ -219,89 +219,106 @@ def generate_all_reports():
     pdf.set_font("Helvetica", "B", 7.5)
     pdf.set_text_color(100, 116, 139)
     pdf.cell(110, 5, "CAMPUSCONNECT SYSTEM DOCUMENTATION", align="L")
-    pdf.cell(0, 5, "ENGINEERING PROJECT REPORT  |  RELEASE 2.5", align="R", new_x="LMARGIN", new_y="NEXT")
+    pdf.cell(0, 5, "DBMS CAPSTONE PROJECT  |  RELEASE 2.5", align="R", new_x="LMARGIN", new_y="NEXT")
     pdf.set_draw_color(15, 23, 42)
     pdf.set_line_width(0.8)
     pdf.line(pdf.l_margin, pdf.get_y(), pdf.w - pdf.r_margin, pdf.get_y())
-    pdf.ln(4)
+    pdf.ln(3)
 
-    # Document Title
-    pdf.set_font("Helvetica", "B", 18)
-    pdf.set_text_color(15, 23, 42)
-    pdf.cell(0, 7.0, "CampusConnect Project Engineering Report", new_x="LMARGIN", new_y="NEXT")
-    pdf.set_font("Helvetica", "", 10.0)
-    pdf.set_text_color(51, 65, 85)
-    pdf.cell(0, 5.0, "AI-Powered Auto Apply & Smart Interview Management Platform", new_x="LMARGIN", new_y="NEXT")
-    pdf.ln(2)
-
-    # Metadata Grid Box
-    pdf.set_fill_color(248, 250, 252)
-    pdf.set_draw_color(226, 232, 240)
-    pdf.set_line_width(0.3)
-    meta_y = pdf.get_y()
-    pdf.rect(pdf.l_margin, meta_y, pdf.w - (2 * pdf.l_margin), 15, style="DF")
-    pdf.set_xy(pdf.l_margin + 4, meta_y + 2.0)
-
-    meta_cols = [
-        ("PROJECT DOMAIN", "Campus Recruitment SaaS"),
-        ("FULL STACK", "React 19, Tailwind, Node, Express, MongoDB"),
-        ("AUTOMATION", "Event-Driven Auto Apply Pipeline"),
-        ("SECURITY & AUTH", "Stateless JWT (7d), Bcrypt (10r), RBAC"),
-    ]
-    col_w = (pdf.w - (2 * pdf.l_margin) - 8) / len(meta_cols)
-    for label, val in meta_cols:
-        cur_x = pdf.get_x()
-        cur_y = pdf.get_y()
-        pdf.set_font("Helvetica", "B", 6.8)
-        pdf.set_text_color(100, 116, 139)
-        pdf.cell(col_w, 3.8, label, align="L")
-        pdf.set_xy(cur_x, cur_y + 4.2)
-        pdf.set_font("Helvetica", "B", 7.0)
-        pdf.set_text_color(15, 23, 42)
-        pdf.cell(col_w, 4.5, val, align="L")
-        pdf.set_xy(cur_x + col_w, cur_y)
-    pdf.set_y(meta_y + 17)
-
-    # Section 1
-    pdf.section_title("1", "Executive Summary & Project Motivation")
+    # Section 1: Introduction
+    pdf.section_title("1", "Introduction")
     pdf.body_p(
-        "CampusConnect is an enterprise recruitment platform designed to eliminate friction in university "
-        "campus hiring. The system bridges undergraduate students with corporate recruiters through an intelligent, "
-        "closed-loop ecosystem: students configure career preferences once, an AI matching engine computes multi-factor "
-        "compatibility scores (0 to 100%), an event-driven Auto Apply pipeline submits qualified applications within daily "
-        "quotas, and recruiters shortlist candidates and dispatch online/offline interview invitations with video meeting links."
-    )
-    pdf.callout_box(
-        "Core Project Impact",
-        "Reduces repetitive student application entry by 100% and cuts recruiter candidate screening time by over 70% "
-        "via deterministic skill verification, CGPA cutoffs, and transparent 9-state application lifecycle tracking."
+        "University campus recruitment is a critical milestone for graduating students and corporate talent acquisition teams. "
+        "Annually, millions of students compete for campus placement opportunities across colleges and universities. Traditional recruitment "
+        "relies on fragmented university portals, static spreadsheets, physical notices, and uncoordinated email communications. "
+        "CampusConnect is an enterprise-grade recruitment automation platform designed to eliminate administrative friction in early-career hiring. "
+        "The system introduces an intelligent, closed-loop ecosystem: students configure career preferences once, an AI matching engine computes "
+        "multi-factor compatibility scores (0 to 100%), an autonomous Auto Apply engine submits qualified applications within daily safety quotas, "
+        "and recruiters shortlist candidates and dispatch online/offline interview invitations with video meeting links."
     )
 
-    # Section 2
-    pdf.section_title("2", "AI-Powered Job Matching Engine (Mathematical Formulation)")
+    # Section 2: Problem Statement
+    pdf.section_title("2", "Problem Statement")
     pdf.body_p(
-        "The matching engine evaluates candidate-job compatibility through a weighted multi-factor scoring formula generating a score from 0 to 100%:"
+        "The conventional university placement ecosystem suffers from four critical systemic inefficiencies:"
     )
-    matching_factors = [
-        ("Technical Skills (45%)", "Normalized token matching across student skills vs job required and extracted skills."),
-        ("Academic CGPA (20%)", "Evaluates student CGPA against position threshold (full score if Student CGPA >= Job Cutoff)."),
-        ("Job Role Alignment (15%)", "Semantic token comparison between student preferred role and published requisition title."),
-        ("Experience Level (10%)", "Compares student experience years against job seniority level (graduates/freshers weighted)."),
-        ("Location Match (10%)", "Checks candidate preferred locations (Remote, Hybrid, Specific cities) against job location."),
+    problems = [
+        ("Application Fatigue", "Students repeatedly re-enter personal and educational data for dozens of corporate job requisitions, causing human error and missed placement deadlines."),
+        ("Qualification Mismatch", "Recruiters receive hundreds of unqualified resumes from students lacking prerequisite technical skills or minimum CGPA cutoffs, creating heavy screening overhead."),
+        ("Scheduling Bottlenecks", "Interview coordination relies on scattered email chains, causing schedule conflicts, lack of formal rescheduling mechanisms, and high student no-shows."),
+        ("Lifecycle Opacity", "Candidates remain uninformed regarding whether applications are under review, shortlisted, or scheduled, causing placement uncertainty and anxiety."),
     ]
-    for factor, desc in matching_factors:
+    for p_title, p_desc in problems:
         pdf.set_font("Helvetica", "B", 7.6)
         pdf.set_text_color(15, 23, 42)
-        pdf.cell(48, 4.0, factor)
-        pdf.set_font("Helvetica", "", 7.3)
+        pdf.cell(38, 3.8, f"- {p_title}:")
+        pdf.set_font("Helvetica", "", 7.2)
         pdf.set_text_color(51, 65, 85)
-        pdf.cell(0, 4.0, desc, new_x="LMARGIN", new_y="NEXT")
+        rem_w = pdf.w - pdf.r_margin - pdf.get_x()
+        pdf.multi_cell(rem_w, 3.6, p_desc, new_x="LMARGIN", new_y="NEXT")
+    pdf.ln(0.8)
+
+    # Section 3: Project Objectives
+    pdf.section_title("3", "Project Objectives")
+    objectives = [
+        ("Deterministic Matching Engine", "Develop a 5-factor weighted algorithm evaluating technical skills (45%), academic CGPA (20%), target job role (15%), experience (10%), and location fit (10%) to compute real-time compatibility scores (0-100%)."),
+        ("Autonomous Auto Apply Pipeline", "Implement an event-driven background service that matches published jobs with student preference criteria and submits applications within safe daily quotas without manual student intervention."),
+        ("Structured Interview Management", "Build a bidirectional interview workflow enabling recruiters to dispatch invitations across evaluation rounds with online meeting links, and allowing students to accept, formally reschedule with justifications, or decline."),
+        ("Relational Integrity & 9-State Tracking", "Design a high-performance MongoDB data persistence layer enforcing referential integrity, compound indexing, atomic quota updates, and a transparent 9-state application tracking lifecycle."),
+    ]
+    for o_title, o_desc in objectives:
+        pdf.set_font("Helvetica", "B", 7.6)
+        pdf.set_text_color(15, 23, 42)
+        pdf.cell(48, 3.8, f"- {o_title}:")
+        pdf.set_font("Helvetica", "", 7.2)
+        pdf.set_text_color(51, 65, 85)
+        rem_w = pdf.w - pdf.r_margin - pdf.get_x()
+        pdf.multi_cell(rem_w, 3.6, o_desc, new_x="LMARGIN", new_y="NEXT")
+    pdf.ln(0.8)
+
+    # Section 4: Main Database Entities
+    pdf.section_title("4", "Main Database Entities (Core Relational Document Model)")
+    pdf.body_p(
+        "CampusConnect structures data persistence around 6 primary MongoDB document collections:"
+    )
+
+    entities = [
+        ("User", "Students & Recruiters", "Stores credentials, role ('student'|'recruiter'), verified skills array, CGPA, degree, branch, graduation year, experience, and resume URL."),
+        ("Job", "Company Requisitions", "Defines job title, description, required skills, required CGPA cutoff, salary, location, job type, company ref, and applications array."),
+        ("Application", "Student-Job Junction", "Associative record linking Student and Job; tracks matchScore (0-100), detailed matching breakdown, 9-state status enum, and history audit log."),
+        ("AutoApplySettings", "Automation Rules", "Houses student automation rules: enabled toggle, minMatchScore (50-100%), minCgpa, preferredRoles, and daily quota limits with 24h reset."),
+        ("Interview", "Evaluation Rounds", "Governs interview invitations: round type (Technical/HR/Managerial), mode (Online/Offline), meeting links, date/time, and response status."),
+        ("Notification", "In-App Alerts", "Dispatches real-time audit notifications to students and recruiters upon auto-apply, shortlisting decisions, interview invites, and responses."),
+    ]
+
+    ent_col_w = [28, 36, 0]
+    pdf.set_fill_color(241, 245, 249)
+    pdf.set_font("Helvetica", "B", 7.2)
+    pdf.set_text_color(15, 23, 42)
+    pdf.cell(ent_col_w[0], 4.2, " ENTITY", border=1, fill=True)
+    pdf.cell(ent_col_w[1], 4.2, " ROLE", border=1, fill=True)
+    rem_w = pdf.w - pdf.r_margin - pdf.get_x()
+    pdf.cell(rem_w, 4.2, " KEY ATTRIBUTES & DESCRIPTION", border=1, fill=True, new_x="LMARGIN", new_y="NEXT")
+
+    for idx, (ent_name, ent_role, ent_desc) in enumerate(entities):
+        fill = idx % 2 == 1
+        pdf.set_fill_color(248, 250, 252) if fill else pdf.set_fill_color(255, 255, 255)
+        pdf.set_font("Courier", "B", 7.0)
+        pdf.set_text_color(20, 90, 66)
+        pdf.cell(ent_col_w[0], 3.8, f" {ent_name}", border="LRB", fill=fill)
+        pdf.set_font("Helvetica", "B", 6.8)
+        pdf.set_text_color(15, 23, 42)
+        pdf.cell(ent_col_w[1], 3.8, f" {ent_role}", border="RB", fill=fill)
+        pdf.set_font("Helvetica", "", 6.7)
+        pdf.set_text_color(51, 65, 85)
+        rem_w = pdf.w - pdf.r_margin - pdf.get_x()
+        pdf.cell(rem_w, 3.8, f" {ent_desc}", border="RB", fill=fill, new_x="LMARGIN", new_y="NEXT")
 
     # =========================================================================
-    # PAGE 2: PLATFORM VISUAL SHOWCASE - LANDING PAGE
+    # PAGE 3: PLATFORM VISUAL SHOWCASE - LANDING PAGE
     # =========================================================================
     pdf.add_page()
-    pdf.section_title("3", "Platform Interface - Public Landing Page & Early Career Opportunities")
+    pdf.section_title("5", "Platform Interface - Public Landing Page & Early Career Opportunities")
     pdf.body_p(
         "The public landing page introduces candidates to verified corporate partners. It features high-contrast "
         "navigation, active position previews, placement turnaround metrics, and immediate student registration call-to-actions:"
@@ -319,10 +336,10 @@ def generate_all_reports():
     )
 
     # =========================================================================
-    # PAGE 3: STUDENT DASHBOARD & AUTO APPLY SYSTEM
+    # PAGE 4: STUDENT DASHBOARD & AUTO APPLY SYSTEM
     # =========================================================================
     pdf.add_page()
-    pdf.section_title("4", "Autonomous Job Application Pipeline (Auto Apply Engine)")
+    pdf.section_title("6", "Autonomous Job Application Pipeline (Auto Apply Engine)")
     pdf.body_p(
         "The student dashboard integrates the AI Auto Apply control center, live KPI analytics, and application status tracking in a single view:"
     )
@@ -339,10 +356,10 @@ def generate_all_reports():
     )
 
     # =========================================================================
-    # PAGE 4: RECRUITER PIPELINE & CANDIDATE SHORTLISTING
+    # PAGE 5: RECRUITER PIPELINE & CANDIDATE SHORTLISTING
     # =========================================================================
     pdf.add_page()
-    pdf.section_title("5", "Recruiter Candidate Pipeline & Compatibility Breakdown")
+    pdf.section_title("7", "Recruiter Candidate Pipeline & Compatibility Breakdown")
     pdf.body_p(
         "Recruiters access a centralized hiring pipeline to filter candidates by CGPA, verified skills, and match scores, "
         "and inspect detailed AI compatibility breakdowns before shortlisting:"
@@ -360,10 +377,10 @@ def generate_all_reports():
     )
 
     # =========================================================================
-    # PAGE 5: SMART INTERVIEW MANAGEMENT & SCHEDULING
+    # PAGE 6: SMART INTERVIEW MANAGEMENT & SCHEDULING
     # =========================================================================
     pdf.add_page()
-    pdf.section_title("6", "Smart Interview Request & Scheduling Workflow")
+    pdf.section_title("8", "Smart Interview Request & Scheduling Workflow")
     pdf.body_p(
         "The interview hub establishes a bidirectional coordination system between recruiters and students. "
         "Recruiters specify rounds, modes, and video links; candidates confirm attendance or request date/time rescheduling with formal reasons:"
@@ -381,10 +398,10 @@ def generate_all_reports():
     )
 
     # =========================================================================
-    # PAGE 6: CORE SOURCE CODE - AI MATCHING ENGINE
+    # PAGE 7: CORE SOURCE CODE - AI MATCHING ENGINE
     # =========================================================================
     pdf.add_page()
-    pdf.section_title("7", "Core Source Code - AI Compatibility Matching Engine (server/utils/jobMatcher.js)")
+    pdf.section_title("9", "Core Source Code - AI Compatibility Matching Engine (server/utils/jobMatcher.js)")
     pdf.body_p(
         "Production implementation of the multi-factor candidate compatibility algorithm. It normalizes technical skills, "
         "evaluates candidate CGPA against job prerequisites, and computes an explainable 0 to 100% score with deterministic reasons:"
@@ -404,10 +421,10 @@ def generate_all_reports():
     )
 
     # =========================================================================
-    # PAGE 7: CORE SOURCE CODE - AUTONOMOUS AUTO APPLY ENGINE
+    # PAGE 8: CORE SOURCE CODE - AUTONOMOUS AUTO APPLY ENGINE
     # =========================================================================
     pdf.add_page()
-    pdf.section_title("8", "Core Source Code - Autonomous Auto Apply Engine (server/services/autoApplyService.js)")
+    pdf.section_title("10", "Core Source Code - Autonomous Auto Apply Engine (server/services/autoApplyService.js)")
     pdf.body_p(
         "Production implementation of the event-driven Auto Apply execution service. Proactively scans all active student profiles "
         "upon job posting, verifies user safety settings, and atomically creates application and notification records:"
@@ -427,10 +444,10 @@ def generate_all_reports():
     )
 
     # =========================================================================
-    # PAGE 8: CORE SOURCE CODE - SMART INTERVIEW COORDINATION CONTROLLER
+    # PAGE 9: CORE SOURCE CODE - SMART INTERVIEW COORDINATION CONTROLLER
     # =========================================================================
     pdf.add_page()
-    pdf.section_title("9", "Core Source Code - Smart Interview Coordination (server/controllers/interviewController.js)")
+    pdf.section_title("11", "Core Source Code - Smart Interview Coordination (server/controllers/interviewController.js)")
     pdf.body_p(
         "Production implementation of the interview management controller. Handles formal invitation dispatch across multiple evaluation rounds, "
         "manages candidate responses (Accept, Reschedule, Decline), and triggers reciprocal notification alerts:"
@@ -450,10 +467,10 @@ def generate_all_reports():
     )
 
     # =========================================================================
-    # PAGE 9: APPLICATION TRACKER & DATABASE SCHEMAS
+    # PAGE 10: APPLICATION TRACKER & DATABASE SCHEMAS
     # =========================================================================
     pdf.add_page()
-    pdf.section_title("10", "Application Tracking System (9-State Lifecycle)")
+    pdf.section_title("12", "Application Tracking System (9-State Lifecycle)")
     pdf.body_p(
         "Every job application transitions through 9 formal lifecycle states providing total transparency to students and recruiters:"
     )
@@ -477,7 +494,7 @@ def generate_all_reports():
         pdf.cell(0, 4.0, desc, new_x="LMARGIN", new_y="NEXT")
     pdf.ln(1.5)
 
-    pdf.section_title("11", "Database Architecture & MongoDB Schemas")
+    pdf.section_title("13", "Database Architecture & MongoDB Schemas")
     pdf.body_p(
         "Data persistence is managed via MongoDB Atlas with strict schema validations, indexes, and relational ObjectId references:"
     )
@@ -502,10 +519,10 @@ def generate_all_reports():
         pdf.ln(0.8)
 
     # =========================================================================
-    # PAGE 10: DBMS CONCEPTS (VIVA GUIDE) & REST API SPECIFICATION
+    # PAGE 11: DBMS CONCEPTS (VIVA GUIDE) & REST API SPECIFICATION
     # =========================================================================
     pdf.add_page()
-    pdf.section_title("12", "DBMS Concepts Demonstration (Academic Viva Reference)")
+    pdf.section_title("14", "DBMS Concepts Demonstration (Academic Viva Reference)")
     pdf.body_p(
         "Key Database Management System principles demonstrated within the CampusConnect architecture:"
     )
@@ -528,7 +545,7 @@ def generate_all_reports():
         pdf.cell(0, 4.0, expl, new_x="LMARGIN", new_y="NEXT")
     pdf.ln(1.5)
 
-    pdf.section_title("13", "Comprehensive REST API Specification")
+    pdf.section_title("15", "Comprehensive REST API Specification")
     api_endpoints = [
         ("POST", "/api/users/register", "Public", "Create student or recruiter account"),
         ("POST", "/api/users/login", "Public", "Authenticate & receive signed 7-day JWT"),
@@ -573,10 +590,10 @@ def generate_all_reports():
         pdf.cell(rem_w, 3.8, desc, border="RB", fill=fill, new_x="LMARGIN", new_y="NEXT")
 
     # =========================================================================
-    # PAGE 11: UI/UX SYSTEM, VIVA Q&A, AND VERIFICATION
+    # PAGE 12: UI/UX SYSTEM AND VERIFICATION COMMANDS
     # =========================================================================
     pdf.add_page()
-    pdf.section_title("14", "Frontend UI/UX Design System & Anti-AI Philosophy")
+    pdf.section_title("16", "Frontend UI/UX Design System & Anti-AI Philosophy")
     pdf.body_p(
         "CampusConnect is deliberately styled as an elite SaaS product (inspired by Stripe and Linear), "
         "rejecting purple/violet gradients and tacky AI tropes in favor of an authoritative human-crafted aesthetic:"
@@ -594,30 +611,9 @@ def generate_all_reports():
         pdf.set_font("Helvetica", "", 7.2)
         pdf.set_text_color(51, 65, 85)
         pdf.cell(0, 4.0, val, new_x="LMARGIN", new_y="NEXT")
-    pdf.ln(1.5)
+    pdf.ln(2.5)
 
-    pdf.section_title("15", "Project Evaluation & Viva Defense Q&A")
-    viva_qa = [
-        ("Q: How does CampusConnect ensure Auto Apply does not spam recruiters with unqualified applicants?",
-         "A: The matching engine enforces student-configured minimum match percentage (50-100%) and CGPA cutoff gating. Students must explicitly enable the feature, and applications are bounded by daily rate-limiting quotas."),
-        ("Q: How does the system handle concurrent Auto Apply triggers when multiple jobs are published?",
-         "A: Job creation invokes Auto Apply asynchronously without blocking the HTTP response. Database writes utilize compound unique indexes (applicant, job) to ensure complete idempotency and prevent duplicate applications."),
-        ("Q: How does the interview rescheduling protocol work?",
-         "A: Instead of blind cancellation, students proposing a reschedule submit an alternative date, alternative time, and formal justification. The interview status transitions to 'Rescheduled' and triggers recruiter review."),
-    ]
-    usable_w = pdf.w - pdf.l_margin - pdf.r_margin
-    for q, a in viva_qa:
-        pdf.set_x(pdf.l_margin)
-        pdf.set_font("Helvetica", "B", 7.6)
-        pdf.set_text_color(15, 23, 42)
-        pdf.multi_cell(usable_w, 3.8, q, new_x="LMARGIN", new_y="NEXT")
-        pdf.set_x(pdf.l_margin)
-        pdf.set_font("Helvetica", "", 7.2)
-        pdf.set_text_color(51, 65, 85)
-        pdf.multi_cell(usable_w, 3.6, a, new_x="LMARGIN", new_y="NEXT")
-        pdf.ln(1.0)
-
-    pdf.section_title("16", "Deployment & Verification Commands")
+    pdf.section_title("17", "Deployment & Verification Commands")
     cmd_text = (
         "# 1. Start Node.js Express Backend (Port 5001)\n"
         "cd campusconnect/server && npm run dev\n\n"
@@ -628,8 +624,17 @@ def generate_all_reports():
     pdf.set_fill_color(248, 250, 252)
     pdf.set_draw_color(226, 232, 240)
     pdf.set_font("Courier", "", 7.0)
+    usable_w = pdf.w - pdf.l_margin - pdf.r_margin
     pdf.multi_cell(usable_w, 3.6, cmd_text, border=1, fill=True, new_x="LMARGIN", new_y="NEXT")
-    pdf.ln(1.8)
+    pdf.ln(2.5)
+
+    pdf.callout_box(
+        "Technical Stack Architecture Summary",
+        "- Client Tier: React 19, Vite, Tailwind CSS, Lucide Icons, Recharts Analytics\n"
+        "- Application Tier: Node.js (v20+), Express.js, Modular MVC Controllers, Stateless JWT (7-day)\n"
+        "- Database Tier: MongoDB Atlas, Mongoose ODM, 6 Primary Collections, ACID Document Atomicity\n"
+        "- Automation Engine: 5-Factor Weighted AI Compatibility Matcher & Asynchronous Auto Apply Service"
+    )
 
     pdf.callout_box(
         "Project Certification & Approval",
