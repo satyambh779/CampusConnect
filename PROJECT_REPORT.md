@@ -464,6 +464,24 @@ Modern enterprise software must communicate clarity, authority, and trust. Campu
 - `RecentApplicationsTable.jsx`: Tabular view of applications with search, status pills, and match badges.
 - `RecruiterDashboard.jsx`: Enterprise candidate pipeline with multi-filter controls (CGPA, Match Score, Job, Name) and interview dispatch modal.
 
+### 12.4 Platform Visual Showcase (Production Website Screenshots)
+
+#### Figure 12.1: Public Landing Page & Early-Career Placement Showcase
+The landing page establishes an authoritative visual tone with deep forest green brand accents, transparent placement turnaround metrics, and immediate student call-to-actions.
+![CampusConnect Public Landing Page](./docs/images/screenshot_landing_page.png)
+
+#### Figure 12.2: Student Analytics Dashboard & AI Auto Apply Engine Control Center
+The student dashboard provides live visibility into autonomous applications, active matching criteria, daily quotas, upcoming video interviews, and real-time application conversion funnels.
+![Student Analytics Dashboard & Auto Apply Engine](./docs/images/screenshot_student_dashboard.png)
+
+#### Figure 12.3: Recruiter Candidate Shortlisting Pipeline & Compatibility Breakdown Modal
+Recruiters filter applicants through multi-parameter sliders (CGPA, Match Score) and inspect detailed compatibility breakdowns showing matched vs missing technical skills prior to shortlisting.
+![Recruiter Candidate Pipeline & Compatibility Modal](./docs/images/screenshot_recruiter_dashboard.png)
+
+#### Figure 12.4: Smart Interview Management Hub & Video Meeting Coordination
+The interview management hub provides a structured lifecycle where students can confirm attendance, join online video meetings (Google Meet/Zoom), or propose alternative date/time slots with formal justifications.
+![Smart Interview Management Hub](./docs/images/screenshot_interview_scheduling.png)
+
 ---
 
 ## 13. Security Architecture & Role-Based Access Control (RBAC)

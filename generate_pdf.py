@@ -42,29 +42,29 @@ class CampusConnectReportPDF(FPDF):
         self.cell(0, 5, page_str, align="R")
 
     def section_title(self, num, title):
-        self.ln(2.5)
-        self.set_font("Helvetica", "B", 11)
+        self.ln(2)
+        self.set_font("Helvetica", "B", 10.5)
         self.set_text_color(*self.c_primary)
         full_title = f"{num}. {title}" if num else title
-        self.cell(0, 5.5, full_title, new_x="LMARGIN", new_y="NEXT")
+        self.cell(0, 5.2, full_title, new_x="LMARGIN", new_y="NEXT")
         self.set_draw_color(*self.c_border)
         self.set_line_width(0.3)
         self.line(self.l_margin, self.get_y(), self.w - self.r_margin, self.get_y())
-        self.ln(2)
+        self.ln(1.8)
 
     def sub_title(self, title):
         self.ln(1)
-        self.set_font("Helvetica", "B", 8.8)
+        self.set_font("Helvetica", "B", 8.6)
         self.set_text_color(*self.c_primary)
-        self.cell(0, 4.5, title, new_x="LMARGIN", new_y="NEXT")
+        self.cell(0, 4.3, title, new_x="LMARGIN", new_y="NEXT")
         self.ln(0.8)
 
     def body_p(self, text):
         self.set_x(self.l_margin)
         w = self.w - self.l_margin - self.r_margin
-        self.set_font("Helvetica", "", 8.0)
+        self.set_font("Helvetica", "", 7.8)
         self.set_text_color(*self.c_secondary)
-        self.multi_cell(w, 4.1, text, new_x="LMARGIN", new_y="NEXT")
+        self.multi_cell(w, 4.0, text, new_x="LMARGIN", new_y="NEXT")
         self.ln(1.2)
 
     def callout_box(self, title, text):
@@ -76,23 +76,49 @@ class CampusConnectReportPDF(FPDF):
         start_y = self.get_y()
         self.set_font("Helvetica", "B", 8.2)
         self.set_text_color(*self.c_primary)
-        self.cell(w, 4.8, f"  {title}", new_x="LMARGIN", new_y="NEXT", fill=True, border="LTR")
+        self.cell(w, 4.6, f"  {title}", new_x="LMARGIN", new_y="NEXT", fill=True, border="LTR")
         self.set_x(self.l_margin)
-        self.set_font("Helvetica", "", 7.8)
+        self.set_font("Helvetica", "", 7.6)
         self.set_text_color(*self.c_secondary)
-        self.multi_cell(w, 4.0, f"  {text}", fill=True, border="LBR", new_x="LMARGIN", new_y="NEXT")
+        self.multi_cell(w, 3.8, f"  {text}", fill=True, border="LBR", new_x="LMARGIN", new_y="NEXT")
         self.set_draw_color(*self.c_accent)
         self.set_line_width(1.0)
         self.line(self.l_margin, start_y, self.l_margin, self.get_y())
-        self.ln(2.5)
+        self.ln(2.2)
+
+    def image_figure(self, img_path, caption_title, caption_text, width=180, height=100):
+        if not os.path.exists(img_path):
+            return
+        self.set_x(self.l_margin)
+        start_y = self.get_y()
+        # Draw image
+        self.image(img_path, x=self.l_margin, y=start_y, w=width, h=height)
+        self.set_y(start_y + height + 2)
+        # Caption
+        self.set_x(self.l_margin)
+        self.set_font("Helvetica", "B", 7.6)
+        self.set_text_color(*self.c_primary)
+        self.cell(0, 4.0, f"Figure: {caption_title}", new_x="LMARGIN", new_y="NEXT")
+        self.set_x(self.l_margin)
+        self.set_font("Helvetica", "", 7.2)
+        self.set_text_color(*self.c_muted)
+        w = self.w - self.l_margin - self.r_margin
+        self.multi_cell(w, 3.6, caption_text, new_x="LMARGIN", new_y="NEXT")
+        self.ln(2.0)
 
 
 def generate_all_reports():
     pdf = CampusConnectReportPDF()
     pdf.alias_nb_pages()
 
+    img_dir = "/Users/satyam/Documents/campusconnect/docs/images"
+    p_landing = os.path.join(img_dir, "screenshot_landing_page.png")
+    p_student = os.path.join(img_dir, "screenshot_student_dashboard.png")
+    p_recruiter = os.path.join(img_dir, "screenshot_recruiter_dashboard.png")
+    p_interview = os.path.join(img_dir, "screenshot_interview_scheduling.png")
+
     # =========================================================================
-    # PAGE 1: COVER HEADER, METADATA, EXECUTIVE SUMMARY & AI MATCHING
+    # PAGE 1: TITLE, METADATA, EXECUTIVE SUMMARY & AI MATCHING FORMULA
     # =========================================================================
     pdf.add_page()
 
@@ -107,21 +133,21 @@ def generate_all_reports():
     pdf.ln(4)
 
     # Document Title
-    pdf.set_font("Helvetica", "B", 19)
+    pdf.set_font("Helvetica", "B", 18)
     pdf.set_text_color(15, 23, 42)
-    pdf.cell(0, 7.5, "CampusConnect Project Engineering Report", new_x="LMARGIN", new_y="NEXT")
-    pdf.set_font("Helvetica", "", 10.5)
+    pdf.cell(0, 7.0, "CampusConnect Project Engineering Report", new_x="LMARGIN", new_y="NEXT")
+    pdf.set_font("Helvetica", "", 10.0)
     pdf.set_text_color(51, 65, 85)
-    pdf.cell(0, 5.5, "AI-Powered Auto Apply & Smart Interview Management Platform", new_x="LMARGIN", new_y="NEXT")
-    pdf.ln(2.5)
+    pdf.cell(0, 5.0, "AI-Powered Auto Apply & Smart Interview Management Platform", new_x="LMARGIN", new_y="NEXT")
+    pdf.ln(2)
 
     # Metadata Grid Box
     pdf.set_fill_color(248, 250, 252)
     pdf.set_draw_color(226, 232, 240)
     pdf.set_line_width(0.3)
     meta_y = pdf.get_y()
-    pdf.rect(pdf.l_margin, meta_y, pdf.w - (2 * pdf.l_margin), 16, style="DF")
-    pdf.set_xy(pdf.l_margin + 4, meta_y + 2.5)
+    pdf.rect(pdf.l_margin, meta_y, pdf.w - (2 * pdf.l_margin), 15, style="DF")
+    pdf.set_xy(pdf.l_margin + 4, meta_y + 2.0)
 
     meta_cols = [
         ("PROJECT DOMAIN", "Campus Recruitment SaaS"),
@@ -135,22 +161,22 @@ def generate_all_reports():
         cur_y = pdf.get_y()
         pdf.set_font("Helvetica", "B", 6.8)
         pdf.set_text_color(100, 116, 139)
-        pdf.cell(col_w, 4, label, align="L")
-        pdf.set_xy(cur_x, cur_y + 4.5)
-        pdf.set_font("Helvetica", "B", 7.2)
+        pdf.cell(col_w, 3.8, label, align="L")
+        pdf.set_xy(cur_x, cur_y + 4.2)
+        pdf.set_font("Helvetica", "B", 7.0)
         pdf.set_text_color(15, 23, 42)
-        pdf.cell(col_w, 5, val, align="L")
+        pdf.cell(col_w, 4.5, val, align="L")
         pdf.set_xy(cur_x + col_w, cur_y)
-    pdf.set_y(meta_y + 18.5)
+    pdf.set_y(meta_y + 17)
 
     # Section 1
     pdf.section_title("1", "Executive Summary & Project Motivation")
     pdf.body_p(
-        "CampusConnect is an enterprise-grade recruitment platform designed to eliminate friction in university "
+        "CampusConnect is an enterprise recruitment platform designed to eliminate friction in university "
         "campus hiring. The system bridges undergraduate students with corporate recruiters through an intelligent, "
         "closed-loop ecosystem: students configure career preferences once, an AI matching engine computes multi-factor "
         "compatibility scores (0 to 100%), an event-driven Auto Apply pipeline submits qualified applications within daily "
-        "quotas, and recruiters shortlist candidates and dispatch online/offline interview invitations with Google Meet / video integration."
+        "quotas, and recruiters shortlist candidates and dispatch online/offline interview invitations with video meeting links."
     )
     pdf.callout_box(
         "Core Project Impact",
@@ -161,85 +187,113 @@ def generate_all_reports():
     # Section 2
     pdf.section_title("2", "AI-Powered Job Matching Engine (Mathematical Formulation)")
     pdf.body_p(
-        "The matching engine evaluates compatibility through a weighted multi-factor scoring formula generating a score from 0 to 100%:"
+        "The matching engine evaluates candidate-job compatibility through a weighted multi-factor scoring formula generating a score from 0 to 100%:"
     )
     matching_factors = [
         ("Technical Skills (45%)", "Normalized token matching across student skills vs job required and extracted skills."),
         ("Academic CGPA (20%)", "Evaluates student CGPA against position threshold (full score if Student CGPA >= Job Cutoff)."),
-        ("Job Role Alignment (15%)", "Semantic token comparison between student preferred role and published job requisition title."),
+        ("Job Role Alignment (15%)", "Semantic token comparison between student preferred role and published requisition title."),
         ("Experience Level (10%)", "Compares student experience years against job seniority level (graduates/freshers weighted)."),
         ("Location Match (10%)", "Checks candidate preferred locations (Remote, Hybrid, Specific cities) against job location."),
     ]
     for factor, desc in matching_factors:
         pdf.set_font("Helvetica", "B", 7.6)
         pdf.set_text_color(15, 23, 42)
-        pdf.cell(48, 4.1, factor)
-        pdf.set_font("Helvetica", "", 7.4)
+        pdf.cell(48, 4.0, factor)
+        pdf.set_font("Helvetica", "", 7.3)
         pdf.set_text_color(51, 65, 85)
-        pdf.cell(0, 4.1, desc, new_x="LMARGIN", new_y="NEXT")
+        pdf.cell(0, 4.0, desc, new_x="LMARGIN", new_y="NEXT")
 
     # =========================================================================
-    # PAGE 2: AUTO APPLY SYSTEM & SMART INTERVIEW WORKFLOW
+    # PAGE 2: PLATFORM VISUAL SHOWCASE - LANDING PAGE
     # =========================================================================
     pdf.add_page()
-
-    # Section 3
-    pdf.section_title("3", "Autonomous Job Application Pipeline (Auto Apply)")
+    pdf.section_title("3", "Platform Interface - Public Landing Page & Early Career Opportunities")
     pdf.body_p(
-        "The Auto Apply engine operates via a dual-execution model to guarantee zero missed opportunities:"
+        "The public landing page introduces candidates to verified corporate partners. It features high-contrast "
+        "navigation, active position previews, placement turnaround metrics, and immediate student registration call-to-actions:"
     )
-    pdf.sub_title("Dual Execution Architecture:")
-    auto_modes = [
-        ("A. Proactive Event Trigger", "When a recruiter publishes a new job (POST /api/jobs), the backend asynchronously invokes runAutoApplyForJob(jobId) to evaluate all eligible registered students."),
-        ("B. Reactive On-Demand Scan", "Students can manually trigger a full scan of all active campus opportunities via POST /api/auto-apply/run ('Scan & Apply Now')."),
-    ]
-    for title, desc in auto_modes:
-        pdf.set_font("Helvetica", "B", 7.6)
-        pdf.set_text_color(15, 23, 42)
-        pdf.cell(46, 4.2, title)
-        pdf.set_font("Helvetica", "", 7.4)
-        pdf.set_text_color(51, 65, 85)
-        pdf.cell(0, 4.2, desc, new_x="LMARGIN", new_y="NEXT")
-    pdf.ln(1.5)
-
-    pdf.sub_title("Safety Limits & Student Controls:")
-    pdf.body_p(
-        "- [ENABLE AUTO APPLY] Master Toggle: Disabled by default; students retain full opt-in sovereignty.\n"
-        "- Minimum Match Threshold Slider (50% to 100%): Applications only submit when compatibility meets criteria.\n"
-        "- Minimum CGPA Slider: Enforces student academic boundary conditions.\n"
-        "- Daily Rate Limiting Quota: Configurable ceiling (e.g. 5/day) that resets daily to prevent spamming.\n"
-        "- Duplicate Prevention: Compound unique database constraints block duplicate applications for the same job."
+    pdf.image_figure(
+        p_landing,
+        "CampusConnect Public Landing Page & Opportunity Board",
+        "Displays the clean editorial layout with Deep Forest Green (#145A42) actions, active opportunity cards, and key platform highlights."
     )
-
-    # Section 4
-    pdf.section_title("4", "Smart Interview Request & Scheduling Workflow")
-    pdf.body_p(
-        "Recruiters dispatch formal interview invitations directly from candidate pipeline cards, complete with round types, "
-        "timestamps, and video meeting URLs. Students respond with verified status transitions:"
+    pdf.callout_box(
+        "Key Landing Page Modules",
+        "- Top Navigation with direct 'Create Profile' high-contrast action button\n"
+        "- Opportunity Board preview showcasing role title, company, required skill tags, and match percentages\n"
+        "- Core placement value propositions communicating corporate vetting, tracking transparency, and automated matching"
     )
-    intv_lifecycle = [
-        ("1. Recruiter Dispatch", "Selects round (Technical, HR, Managerial, Coding), mode (Online/Offline), meeting URL, date and time."),
-        ("2. Student Notification", "Real-time in-app badge and alert with link to dedicated interview management center."),
-        ("3. Candidate Decision", "Accept (schedules interview and unlocks video link), Reschedule (submits alternate date/time + reason), or Decline."),
-        ("4. Lifecycle Audit", "Status history recorded in database; recruiter notified immediately of candidate response."),
-    ]
-    for step, desc in intv_lifecycle:
-        pdf.set_font("Helvetica", "B", 7.6)
-        pdf.set_text_color(15, 23, 42)
-        pdf.cell(38, 4.2, step)
-        pdf.set_font("Helvetica", "", 7.4)
-        pdf.set_text_color(51, 65, 85)
-        pdf.cell(0, 4.2, desc, new_x="LMARGIN", new_y="NEXT")
 
     # =========================================================================
-    # PAGE 3: APPLICATION TRACKER & DATABASE SCHEMAS
+    # PAGE 3: STUDENT DASHBOARD & AUTO APPLY SYSTEM
     # =========================================================================
     pdf.add_page()
-
-    # Section 5
-    pdf.section_title("5", "Application Tracking System (9-State Lifecycle)")
+    pdf.section_title("4", "Autonomous Job Application Pipeline (Auto Apply Engine)")
     pdf.body_p(
-        "Every job application transitions through 9 formal lifecycle states providing total transparency to both students and recruiters:"
+        "The student dashboard integrates the AI Auto Apply control center, live KPI analytics, and application status tracking in a single view:"
+    )
+    pdf.image_figure(
+        p_student,
+        "Student Analytics Dashboard & Autonomous Auto Apply Control Center",
+        "Shows active Auto Apply rules, daily quota remaining (3 of 5), 4 KPI cards, and recent applications with match badges."
+    )
+    pdf.callout_box(
+        "Auto Apply Safety Mechanisms",
+        "- Student-Controlled Opt-In: Auto Apply is disabled by default; students activate it with a single toggle.\n"
+        "- Configurable Thresholds: Minimum match percentage slider (50-100%) and minimum CGPA criteria.\n"
+        "- Rate-Limiting Quotas: Daily application ceiling (default 5/day) with auto-resetting counters preventing application flooding."
+    )
+
+    # =========================================================================
+    # PAGE 4: RECRUITER PIPELINE & CANDIDATE SHORTLISTING
+    # =========================================================================
+    pdf.add_page()
+    pdf.section_title("5", "Recruiter Candidate Pipeline & Compatibility Breakdown")
+    pdf.body_p(
+        "Recruiters access a centralized hiring pipeline to filter candidates by CGPA, verified skills, and match scores, "
+        "and inspect detailed AI compatibility breakdowns before shortlisting:"
+    )
+    pdf.image_figure(
+        p_recruiter,
+        "Recruiter Workspace - Multi-Parameter Filtering & AI Match Score Breakdown",
+        "Candidate table with CGPA and skill filters, combined with an overlay modal showing matched vs missing technical skills."
+    )
+    pdf.callout_box(
+        "Candidate Evaluation Capabilities",
+        "- Multi-Factor Filtering: Instant sliders for minimum CGPA and minimum AI compatibility percentage.\n"
+        "- Transparent Scoring Rationale: Modal displays matched skills (green pills), missing skills, and detailed algorithm rationale.\n"
+        "- Action Buttons: One-click status transitions to Shortlist, Reject, or dispatch formal Interview Invitations."
+    )
+
+    # =========================================================================
+    # PAGE 5: SMART INTERVIEW MANAGEMENT & SCHEDULING
+    # =========================================================================
+    pdf.add_page()
+    pdf.section_title("6", "Smart Interview Request & Scheduling Workflow")
+    pdf.body_p(
+        "The interview hub establishes a bidirectional coordination system between recruiters and students. "
+        "Recruiters specify rounds, modes, and video links; candidates confirm attendance or request date/time rescheduling with formal reasons:"
+    )
+    pdf.image_figure(
+        p_interview,
+        "Smart Interview Coordination Center - Upcoming Rounds & Dispatch Modal",
+        "Left: Student interview tracking with 'Join Google Meet' button and Reschedule status. Right: Recruiter interview dispatch form."
+    )
+    pdf.callout_box(
+        "Interview Coordination Protocol",
+        "- Round Specialization: Technical Round, HR Round, Managerial Round, Coding Assessment, System Design, or Final Offer Round.\n"
+        "- Online & Offline Integration: Supports Google Meet, Zoom, and Teams meeting links, or on-campus physical locations.\n"
+        "- Rescheduling Protocol: Candidates propose alternative slots with justifications, avoiding blind cancellations."
+    )
+
+    # =========================================================================
+    # PAGE 6: APPLICATION TRACKER & DATABASE SCHEMAS
+    # =========================================================================
+    pdf.add_page()
+    pdf.section_title("7", "Application Tracking System (9-State Lifecycle)")
+    pdf.body_p(
+        "Every job application transitions through 9 formal lifecycle states providing total transparency to students and recruiters:"
     )
     statuses = [
         ("Applied Automatically", "Autonomous AI submission based on student criteria match."),
@@ -255,14 +309,13 @@ def generate_all_reports():
     for st, desc in statuses:
         pdf.set_font("Helvetica", "B", 7.6)
         pdf.set_text_color(15, 23, 42)
-        pdf.cell(42, 4.1, st)
-        pdf.set_font("Helvetica", "", 7.3)
+        pdf.cell(42, 4.0, st)
+        pdf.set_font("Helvetica", "", 7.2)
         pdf.set_text_color(51, 65, 85)
-        pdf.cell(0, 4.1, desc, new_x="LMARGIN", new_y="NEXT")
+        pdf.cell(0, 4.0, desc, new_x="LMARGIN", new_y="NEXT")
     pdf.ln(1.5)
 
-    # Section 6
-    pdf.section_title("6", "Database Architecture & MongoDB Schemas")
+    pdf.section_title("8", "Database Architecture & MongoDB Schemas")
     pdf.body_p(
         "Data persistence is managed via MongoDB Atlas with strict schema validations, indexes, and relational ObjectId references:"
     )
@@ -277,22 +330,20 @@ def generate_all_reports():
     usable_w = pdf.w - pdf.l_margin - pdf.r_margin
     for s_name, s_fields in schemas:
         pdf.set_x(pdf.l_margin)
-        pdf.set_font("Helvetica", "B", 7.8)
+        pdf.set_font("Helvetica", "B", 7.6)
         pdf.set_text_color(15, 23, 42)
-        pdf.cell(usable_w, 4.2, s_name, new_x="LMARGIN", new_y="NEXT")
+        pdf.cell(usable_w, 4.0, s_name, new_x="LMARGIN", new_y="NEXT")
         pdf.set_x(pdf.l_margin)
-        pdf.set_font("Courier", "", 7.0)
+        pdf.set_font("Courier", "", 6.8)
         pdf.set_text_color(51, 65, 85)
-        pdf.multi_cell(usable_w, 3.6, f"  {s_fields}", new_x="LMARGIN", new_y="NEXT")
-        pdf.ln(1)
+        pdf.multi_cell(usable_w, 3.5, f"  {s_fields}", new_x="LMARGIN", new_y="NEXT")
+        pdf.ln(0.8)
 
     # =========================================================================
-    # PAGE 4: DBMS CONCEPTS (VIVA GUIDE) & REST API SPECIFICATION
+    # PAGE 7: DBMS CONCEPTS (VIVA GUIDE) & REST API SPECIFICATION
     # =========================================================================
     pdf.add_page()
-
-    # Section 7
-    pdf.section_title("7", "DBMS Concepts Demonstration (Academic Viva Reference)")
+    pdf.section_title("9", "DBMS Concepts Demonstration (Academic Viva Reference)")
     pdf.body_p(
         "Key Database Management System principles demonstrated within the CampusConnect architecture:"
     )
@@ -309,14 +360,13 @@ def generate_all_reports():
     for concept, expl in dbms_concepts:
         pdf.set_font("Helvetica", "B", 7.6)
         pdf.set_text_color(15, 23, 42)
-        pdf.cell(46, 4.1, concept)
-        pdf.set_font("Helvetica", "", 7.3)
+        pdf.cell(46, 4.0, concept)
+        pdf.set_font("Helvetica", "", 7.2)
         pdf.set_text_color(51, 65, 85)
-        pdf.cell(0, 4.1, expl, new_x="LMARGIN", new_y="NEXT")
+        pdf.cell(0, 4.0, expl, new_x="LMARGIN", new_y="NEXT")
     pdf.ln(1.5)
 
-    # Section 8
-    pdf.section_title("8", "Comprehensive REST API Specification")
+    pdf.section_title("10", "Comprehensive REST API Specification")
     api_endpoints = [
         ("POST", "/api/users/register", "Public", "Create student or recruiter account"),
         ("POST", "/api/users/login", "Public", "Authenticate & receive signed 7-day JWT"),
@@ -344,7 +394,7 @@ def generate_all_reports():
     pdf.set_text_color(15, 23, 42)
     for i, h in enumerate(headers):
         w = col_w[i] if i < len(col_w) - 1 else (pdf.w - pdf.r_margin - pdf.get_x())
-        pdf.cell(w, 4.8, h, border=1, fill=True)
+        pdf.cell(w, 4.6, h, border=1, fill=True)
     pdf.ln()
 
     for idx, (method, ep, auth_t, desc) in enumerate(api_endpoints):
@@ -352,23 +402,21 @@ def generate_all_reports():
         pdf.set_fill_color(248, 250, 252) if fill else pdf.set_fill_color(255, 255, 255)
         pdf.set_font("Helvetica", "B", 6.8)
         pdf.set_text_color(20, 90, 66) if method == "POST" else pdf.set_text_color(15, 23, 42)
-        pdf.cell(col_w[0], 4.0, method, border="LRB", fill=fill)
+        pdf.cell(col_w[0], 3.8, method, border="LRB", fill=fill)
         pdf.set_font("Courier", "", 6.8)
-        pdf.cell(col_w[1], 4.0, ep, border="RB", fill=fill)
+        pdf.cell(col_w[1], 3.8, ep, border="RB", fill=fill)
         pdf.set_font("Helvetica", "", 6.8)
-        pdf.cell(col_w[2], 4.0, auth_t, border="RB", fill=fill)
+        pdf.cell(col_w[2], 3.8, auth_t, border="RB", fill=fill)
         rem_w = pdf.w - pdf.r_margin - pdf.get_x()
-        pdf.cell(rem_w, 4.0, desc, border="RB", fill=fill, new_x="LMARGIN", new_y="NEXT")
+        pdf.cell(rem_w, 3.8, desc, border="RB", fill=fill, new_x="LMARGIN", new_y="NEXT")
 
     # =========================================================================
-    # PAGE 5: UI/UX SYSTEM, VIVA Q&A, AND VERIFICATION
+    # PAGE 8: UI/UX SYSTEM, VIVA Q&A, AND VERIFICATION
     # =========================================================================
     pdf.add_page()
-
-    # Section 9
-    pdf.section_title("9", "Frontend UI/UX Design System & Anti-AI Philosophy")
+    pdf.section_title("11", "Frontend UI/UX Design System & Anti-AI Philosophy")
     pdf.body_p(
-        "CampusConnect is deliberately styled as an elite, high-density SaaS product (inspired by Stripe and Linear), "
+        "CampusConnect is deliberately styled as an elite SaaS product (inspired by Stripe and Linear), "
         "rejecting purple/violet gradients and tacky AI tropes in favor of an authoritative human-crafted aesthetic:"
     )
     ui_specs = [
@@ -380,14 +428,13 @@ def generate_all_reports():
     for key, val in ui_specs:
         pdf.set_font("Helvetica", "B", 7.6)
         pdf.set_text_color(15, 23, 42)
-        pdf.cell(46, 4.1, key)
-        pdf.set_font("Helvetica", "", 7.3)
+        pdf.cell(46, 4.0, key)
+        pdf.set_font("Helvetica", "", 7.2)
         pdf.set_text_color(51, 65, 85)
-        pdf.cell(0, 4.1, val, new_x="LMARGIN", new_y="NEXT")
+        pdf.cell(0, 4.0, val, new_x="LMARGIN", new_y="NEXT")
     pdf.ln(1.5)
 
-    # Section 10
-    pdf.section_title("10", "Project Evaluation & Viva Defense Q&A")
+    pdf.section_title("12", "Project Evaluation & Viva Defense Q&A")
     viva_qa = [
         ("Q: How does CampusConnect ensure Auto Apply does not spam recruiters with unqualified applicants?",
          "A: The matching engine enforces student-configured minimum match percentage (50-100%) and CGPA cutoff gating. Students must explicitly enable the feature, and applications are bounded by daily rate-limiting quotas."),
@@ -401,15 +448,14 @@ def generate_all_reports():
         pdf.set_x(pdf.l_margin)
         pdf.set_font("Helvetica", "B", 7.6)
         pdf.set_text_color(15, 23, 42)
-        pdf.multi_cell(usable_w, 4.0, q, new_x="LMARGIN", new_y="NEXT")
+        pdf.multi_cell(usable_w, 3.8, q, new_x="LMARGIN", new_y="NEXT")
         pdf.set_x(pdf.l_margin)
-        pdf.set_font("Helvetica", "", 7.3)
+        pdf.set_font("Helvetica", "", 7.2)
         pdf.set_text_color(51, 65, 85)
-        pdf.multi_cell(usable_w, 3.8, a, new_x="LMARGIN", new_y="NEXT")
-        pdf.ln(1.2)
+        pdf.multi_cell(usable_w, 3.6, a, new_x="LMARGIN", new_y="NEXT")
+        pdf.ln(1.0)
 
-    # Section 11
-    pdf.section_title("11", "Deployment & Verification Commands")
+    pdf.section_title("13", "Deployment & Verification Commands")
     cmd_text = (
         "# 1. Start Node.js Express Backend (Port 5001)\n"
         "cd campusconnect/server && npm run dev\n\n"
@@ -419,9 +465,9 @@ def generate_all_reports():
     pdf.set_x(pdf.l_margin)
     pdf.set_fill_color(248, 250, 252)
     pdf.set_draw_color(226, 232, 240)
-    pdf.set_font("Courier", "", 7.2)
-    pdf.multi_cell(usable_w, 3.8, cmd_text, border=1, fill=True, new_x="LMARGIN", new_y="NEXT")
-    pdf.ln(2)
+    pdf.set_font("Courier", "", 7.0)
+    pdf.multi_cell(usable_w, 3.6, cmd_text, border=1, fill=True, new_x="LMARGIN", new_y="NEXT")
+    pdf.ln(1.8)
 
     pdf.callout_box(
         "Project Certification & Approval",
@@ -434,12 +480,16 @@ def generate_all_reports():
     root_rep_pdf = "/Users/satyam/Documents/campusconnect/CampusConnect_Project_Report.pdf"
     client_doc_pdf = "/Users/satyam/Documents/campusconnect/campusconnect/client/public/CampusConnect_Project_Documentation.pdf"
     client_rep_pdf = "/Users/satyam/Documents/campusconnect/campusconnect/client/public/CampusConnect_Project_Report.pdf"
+    repo_doc_pdf = "/Users/satyam/Documents/campusconnect/campusconnect/CampusConnect_Project_Documentation.pdf"
+    repo_rep_pdf = "/Users/satyam/Documents/campusconnect/campusconnect/CampusConnect_Project_Report.pdf"
 
     print(f"Total pages rendered: {pdf.page_no()}")
     pdf.output(root_doc_pdf)
     shutil.copyfile(root_doc_pdf, root_rep_pdf)
     shutil.copyfile(root_doc_pdf, client_doc_pdf)
     shutil.copyfile(root_doc_pdf, client_rep_pdf)
+    shutil.copyfile(root_doc_pdf, repo_doc_pdf)
+    shutil.copyfile(root_doc_pdf, repo_rep_pdf)
 
     print(f"Report PDF generated successfully at:\n  {root_doc_pdf}\n  {root_rep_pdf}")
 
