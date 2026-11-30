@@ -30,6 +30,12 @@ class CampusConnectReportPDF(FPDF):
         self.ln(4)
 
     def footer(self):
+        if self.page_no() == 1:
+            self.set_y(-18)
+            self.set_font("Helvetica", "", 7.5)
+            self.set_text_color(148, 163, 184)
+            self.cell(0, 5, "CampusConnect Project Report - Academic Demonstration", align="C")
+            return
         self.set_y(-12)
         self.set_draw_color(*self.c_border)
         self.set_line_width(0.25)
@@ -121,7 +127,91 @@ def generate_all_reports():
     p_code_interview = os.path.join(img_dir, "code_interview_controller.png")
 
     # =========================================================================
-    # PAGE 1: TITLE, METADATA, EXECUTIVE SUMMARY & AI MATCHING FORMULA
+    # PAGE 1: DEDICATED ACADEMIC CAPSTONE COVER PAGE
+    # =========================================================================
+    pdf.add_page()
+
+    # Top right header
+    pdf.set_y(16)
+    pdf.set_font("Helvetica", "B", 7.5)
+    pdf.set_text_color(100, 116, 139)
+    pdf.cell(0, 5, "CAMPUSCONNECT | DBMS CAPSTONE PROJECT", align="R", new_x="LMARGIN", new_y="NEXT")
+
+    # Spacing to upper-middle
+    pdf.set_y(68)
+
+    # Main Project Title
+    pdf.set_font("Helvetica", "B", 25)
+    pdf.set_text_color(30, 58, 138)  # Deep Navy Blue
+    pdf.cell(0, 9, "CAMPUSCONNECT", align="C", new_x="LMARGIN", new_y="NEXT")
+    pdf.ln(3)
+
+    # Subtitle
+    pdf.set_font("Helvetica", "B", 14.5)
+    pdf.set_text_color(15, 23, 42)  # Obsidian Slate
+    pdf.cell(0, 6.5, "AI-Powered Auto Apply & Smart", align="C", new_x="LMARGIN", new_y="NEXT")
+    pdf.cell(0, 6.5, "Interview Management System", align="C", new_x="LMARGIN", new_y="NEXT")
+    pdf.ln(2)
+
+    # Category Line
+    pdf.set_font("Helvetica", "B", 8.5)
+    pdf.set_text_color(37, 99, 235)  # Royal Blue
+    pdf.cell(0, 5, "DATABASE MANAGEMENT SYSTEMS - PROJECT REPORT", align="C", new_x="LMARGIN", new_y="NEXT")
+    pdf.ln(16)
+
+    # Project Details Table
+    table_w = 164
+    table_x = (pdf.w - table_w) / 2
+    c1_w = 48
+    c2_w = table_w - c1_w
+    row_h = 6.4
+
+    # Table Header
+    pdf.set_x(table_x)
+    pdf.set_fill_color(15, 41, 66)  # Deep Navy Header
+    pdf.set_draw_color(15, 41, 66)
+    pdf.set_text_color(255, 255, 255)
+    pdf.set_font("Helvetica", "B", 8.0)
+    pdf.cell(c1_w, row_h, "  Project Details", border=1, fill=True)
+    pdf.cell(c2_w, row_h, "  Information", border=1, fill=True, new_x="LMARGIN", new_y="NEXT")
+
+    table_data = [
+        ("Student Name", "Satyam Bhardwaj", False, None),
+        ("Roll Number", "2501730779", False, None),
+        ("Project Title", "AI-Powered Auto Apply & Smart Interview Management System", False, None),
+        ("GitHub Repository", "https://github.com/satyambh779/CampusConnect", True, "https://github.com/satyambh779/CampusConnect"),
+        ("Deployed Application", "https://campusconnect-client.vercel.app", True, "https://campusconnect-client.vercel.app"),
+        ("Technology", "React, Vite, Node.js, Express, Mongoose, MongoDB", False, None),
+    ]
+
+    pdf.set_draw_color(203, 213, 225)
+    for idx, (label, val, is_link, link_url) in enumerate(table_data):
+        pdf.set_x(table_x)
+        fill = idx % 2 == 1
+        pdf.set_fill_color(250, 252, 254) if fill else pdf.set_fill_color(255, 255, 255)
+
+        # Label column
+        pdf.set_font("Helvetica", "B", 7.5)
+        pdf.set_text_color(15, 23, 42)
+        pdf.cell(c1_w, row_h, f"  {label}", border=1, fill=fill)
+
+        # Value column
+        if is_link:
+            pdf.set_font("Helvetica", "U", 7.5)
+            pdf.set_text_color(37, 99, 235)
+            pdf.cell(c2_w, row_h, f"  {val}", border=1, fill=fill, link=link_url, new_x="LMARGIN", new_y="NEXT")
+        else:
+            pdf.set_font("Helvetica", "", 7.5)
+            pdf.set_text_color(51, 65, 85)
+            pdf.cell(c2_w, row_h, f"  {val}", border=1, fill=fill, new_x="LMARGIN", new_y="NEXT")
+
+    pdf.ln(3.5)
+    pdf.set_font("Helvetica", "I", 7.5)
+    pdf.set_text_color(100, 116, 139)
+    pdf.cell(0, 4.5, "Submitted as an academic capstone project", align="C", new_x="LMARGIN", new_y="NEXT")
+
+    # =========================================================================
+    # PAGE 2: TITLE, METADATA, EXECUTIVE SUMMARY & AI MATCHING FORMULA
     # =========================================================================
     pdf.add_page()
 

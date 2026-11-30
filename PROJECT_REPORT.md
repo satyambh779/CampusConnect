@@ -1,14 +1,17 @@
-# CAMPUSCONNECT: AI-POWERED AUTO APPLY & SMART INTERVIEW MANAGEMENT PLATFORM
-## Comprehensive Project Engineering & Technical Architecture Report
+# CAMPUSCONNECT
+## AI-Powered Auto Apply & Smart Interview Management System
+### DATABASE MANAGEMENT SYSTEMS — PROJECT REPORT
 
----
+| Project Details | Information |
+|---|---|
+| **Student Name** | Satyam Bhardwaj |
+| **Roll Number** | 2501730779 |
+| **Project Title** | CampusConnect – AI-Powered Auto Apply & Smart Interview Management System |
+| **GitHub Repository** | [https://github.com/satyambh779/CampusConnect](https://github.com/satyambh779/CampusConnect) |
+| **Deployed Application** | [https://campusconnect-client.vercel.app](https://campusconnect-client.vercel.app) |
+| **Technology** | React, Vite, Node.js, Express, Mongoose, MongoDB |
 
-**Project Title:** CampusConnect — Enterprise Campus Recruitment & Automated Career Platform  
-**Version:** Release 2.5 (Production Release)  
-**Academic Year:** 2025–2026  
-**Primary Author & Developer:** Satyam Bhardwaj  
-**Technology Stack:** React 19, Tailwind CSS, Node.js, Express.js, MongoDB Atlas, JWT, RESTful Architecture  
-**Target Environment:** University Placement Cells, Corporate Hiring Teams, Undergraduate & Graduate Students  
+*Submitted as an academic capstone project*
 
 ---
 
