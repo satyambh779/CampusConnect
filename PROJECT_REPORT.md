@@ -13,7 +13,7 @@
 ---
 
 ## TABLE OF CONTENTS
-1. [Executive Summary & Abstract](#1-executive-summary--abstract)
+1. [Executive Summary](#1-executive-summary)
 2. [Introduction & Problem Statement](#2-introduction--problem-statement)
 3. [Comparative Market Analysis (CampusConnect vs Superset, Handshake, LinkedIn)](#3-comparative-market-analysis)
 4. [System Requirements Specification (SRS)](#4-system-requirements-specification-srs)
@@ -25,15 +25,16 @@
 10. [Database Architecture & DBMS Concepts (Viva Defense Notes)](#10-database-architecture--dbms-concepts)
 11. [RESTful API Endpoints Specification](#11-restful-api-endpoints-specification)
 12. [Frontend Engineering & UI/UX Design System](#12-frontend-engineering--uiux-design-system)
-13. [Security Architecture & Role-Based Access Control (RBAC)](#13-security-architecture--rbac)
-14. [Testing, Quality Assurance & Build Verification](#14-testing-quality-assurance--build-verification)
-15. [Viva & Project Evaluation Questions & Answers](#15-viva--project-evaluation-qa)
-16. [Conclusion & Future Roadmap](#16-conclusion--future-roadmap)
-17. [Appendix: Local Installation & Verification Guide](#17-appendix-local-installation--verification-guide)
+13. [Core Source Code Implementations & Screenshots](#13-core-source-code-implementations--screenshots)
+14. [Security Architecture & Role-Based Access Control (RBAC)](#14-security-architecture--rbac)
+15. [Testing, Quality Assurance & Build Verification](#15-testing-quality-assurance--build-verification)
+16. [Viva & Project Evaluation Questions & Answers](#16-viva--project-evaluation-qa)
+17. [Conclusion & Future Roadmap](#17-conclusion--future-roadmap)
+18. [Appendix: Local Installation & Verification Guide](#18-appendix-local-installation--verification-guide)
 
 ---
 
-## 1. Executive Summary & Abstract
+## 1. Executive Summary
 
 Traditional university recruitment processes are plagued by administrative friction, mismatched student qualifications, repetitive manual job applications, and fragmented interview scheduling. **CampusConnect** is an enterprise-grade recruitment automation platform designed to streamline early-career placements for students, recruiters, and placement officers.
 
@@ -484,7 +485,50 @@ The interview management hub provides a structured lifecycle where students can 
 
 ---
 
-## 13. Security Architecture & Role-Based Access Control (RBAC)
+## 13. Core Source Code Implementations & Screenshots
+
+This section showcases syntax-highlighted production code implementations for the three core backend engines powering CampusConnect's automated recruitment pipeline.
+
+### 13.1 AI Compatibility Matching Engine (`server/utils/jobMatcher.js`)
+
+The AI matching algorithm evaluates candidate qualifications against job requirements using a 5-factor weighted scoring model. It standardizes tech stacks by token normalization, extracts implicit requirements from job descriptions, and provides transparent mathematical reasoning for the computed compatibility score.
+
+![AI Compatibility Matching Engine Code](./docs/images/code_job_matcher.png)
+
+**Key Algorithmic Pillars:**
+- **Keyword Normalization:** Converts multi-format inputs (e.g., "Node.js", "NodeJS", "node js") into standardized lowercase tokens to eliminate false negatives.
+- **Weighted Scoring Hierarchy:** Technical Skills (45%), Academic CGPA (20%), Target Job Role (15%), Experience Level (10%), and Location Fit (10%).
+- **Deterministic Rationale Generation:** Returns explicit arrays of `matchingSkills`, `missingSkills`, and natural-language explanations explaining exactly why a candidate received their specific score.
+
+---
+
+### 13.2 Autonomous Auto Apply Execution Service (`server/services/autoApplyService.js`)
+
+The Auto Apply service runs autonomously upon job publishing or on-demand student triggers. It evaluates candidate rules, enforces daily application quotas, prevents duplicates via atomic checks, and dispatches in-app notifications.
+
+![Autonomous Auto Apply Execution Service Code](./docs/images/code_auto_apply.png)
+
+**Execution Architecture:**
+- **Zero-Block Asynchronous Execution:** When a recruiter posts a new job requisition, the Auto Apply engine is triggered asynchronously, returning an immediate HTTP 201 response to the recruiter while running student evaluations in the background.
+- **Quota & Safety Enforcement:** Checks candidate opt-in status, verifies daily quota ceilings (`applicationsCountToday < maxApplicationsPerDay`), and resets daily counters across 24-hour boundaries.
+- **Atomic Application Persistence:** Concurrently writes to MongoDB, updates the parent job's `applications` array, and dispatches real-time notification records to the student.
+
+---
+
+### 13.3 Smart Interview Management Controller (`server/controllers/interviewController.js`)
+
+The interview controller governs the bidirectional interview invitation lifecycle. Recruiters dispatch invitations with defined rounds and video meeting links, and students submit attendance confirmations or structured reschedule requests.
+
+![Smart Interview Management Controller Code](./docs/images/code_interview_controller.png)
+
+**State Machine Implementation:**
+- **Multi-Round Dispatch:** Validates recruiter inputs across round types (`Technical Round`, `HR Round`, `Managerial Round`, `Coding Assessment`, `Final Offer Round`) and formats (`Online Video`, `On-Campus Physical`).
+- **Structured Rescheduling:** Prevents blind cancellations by requiring students who request a reschedule to submit an alternative date, alternative time, and formal justification.
+- **Reciprocal Notification Pipeline:** Status transitions automatically create reciprocal in-app notification alerts for recruiters and candidates, keeping both parties synchronized.
+
+---
+
+## 14. Security Architecture & Role-Based Access Control (RBAC)
 
 1. **Stateless Authentication:** User credentials are exchanged for JSON Web Tokens signed with a secure server-side secret (`process.env.JWT_SECRET`) and a 7-day expiration window.
 2. **Password Protection:** Passwords are encrypted before database insertion using `bcryptjs` with 10 salt rounds. Plaintext passwords are never stored or logged.
@@ -495,9 +539,9 @@ The interview management hub provides a structured lifecycle where students can 
 
 ---
 
-## 14. Testing, Quality Assurance & Build Verification
+## 15. Testing, Quality Assurance & Build Verification
 
-### 14.1 Test Matrix
+### 15.1 Test Matrix
 - **Unit Testing (Job Matcher Engine):** Tested with exact skill matches, partial substring matches, higher/lower CGPA cutoffs, and edge cases (empty skill arrays, undefined locations). Results confirmed 100% deterministic output.
 - **Integration Testing (Auto Apply Pipeline):** Verified job creation webhook trigger; verified rate-limiting cutoff when `applicationsCountToday >= maxApplicationsPerDay`; confirmed duplicate prevention when student is already in `job.applications`.
 - **Interview Response Testing:** Tested student accept, reschedule, and decline requests; confirmed status transitions and reciprocal recruiter notifications.
@@ -513,7 +557,7 @@ The interview management hub provides a structured lifecycle where students can 
 
 ---
 
-## 15. Viva & Project Evaluation Q&A
+## 16. Viva & Project Evaluation Questions & Answers
 
 **Q1: What is the primary novelty of CampusConnect compared to traditional job portals?**  
 *Answer:* Traditional job portals require students to manually search, evaluate, and submit individual applications. CampusConnect introduces a closed-loop automated recruitment pipeline: students configure criteria once, an AI matching engine computes multi-factor compatibility (skills, CGPA, role, experience, location), an autonomous Auto Apply engine applies to matching openings within daily safety quotas, and recruiters dispatch online/offline interviews with integrated response tracking.
@@ -535,7 +579,7 @@ The interview management hub provides a structured lifecycle where students can 
 
 ---
 
-## 16. Conclusion & Future Roadmap
+## 17. Conclusion & Future Roadmap
 
 CampusConnect v2.5 successfully demonstrates a modern, end-to-end campus recruitment ecosystem that eliminates repetitive administrative tasks while preserving candidate qualification rigor. By pairing transparent AI matching algorithms with structured interview workflows and high-contrast SaaS ergonomics, the platform redefines university career placement.
 
@@ -547,7 +591,7 @@ CampusConnect v2.5 successfully demonstrates a modern, end-to-end campus recruit
 
 ---
 
-## 17. Appendix: Local Installation & Verification Guide
+## 18. Appendix: Local Installation & Verification Guide
 
 ### Step 1: Clone Repository & Setup Environment
 Ensure Node.js (v20+) and MongoDB Atlas / local MongoDB are accessible.

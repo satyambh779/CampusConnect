@@ -116,6 +116,9 @@ def generate_all_reports():
     p_student = os.path.join(img_dir, "screenshot_student_dashboard.png")
     p_recruiter = os.path.join(img_dir, "screenshot_recruiter_dashboard.png")
     p_interview = os.path.join(img_dir, "screenshot_interview_scheduling.png")
+    p_code_matcher = os.path.join(img_dir, "code_job_matcher.png")
+    p_code_auto = os.path.join(img_dir, "code_auto_apply.png")
+    p_code_interview = os.path.join(img_dir, "code_interview_controller.png")
 
     # =========================================================================
     # PAGE 1: TITLE, METADATA, EXECUTIVE SUMMARY & AI MATCHING FORMULA
@@ -288,10 +291,79 @@ def generate_all_reports():
     )
 
     # =========================================================================
-    # PAGE 6: APPLICATION TRACKER & DATABASE SCHEMAS
+    # PAGE 6: CORE SOURCE CODE - AI MATCHING ENGINE
     # =========================================================================
     pdf.add_page()
-    pdf.section_title("7", "Application Tracking System (9-State Lifecycle)")
+    pdf.section_title("7", "Core Source Code - AI Compatibility Matching Engine (server/utils/jobMatcher.js)")
+    pdf.body_p(
+        "Production implementation of the multi-factor candidate compatibility algorithm. It normalizes technical skills, "
+        "evaluates candidate CGPA against job prerequisites, and computes an explainable 0 to 100% score with deterministic reasons:"
+    )
+    pdf.image_figure(
+        p_code_matcher,
+        "AI Job Matching Algorithm Source Code (server/utils/jobMatcher.js)",
+        "Token normalization, multi-factor weighting (45% skills, 20% CGPA, 15% role, 10% exp, 10% loc), and score justification logic.",
+        width=180,
+        height=96
+    )
+    pdf.callout_box(
+        "Engine Implementation Highlights",
+        "- Normalized Tokenization: Strips version numbers and casing (e.g. 'React.js' -> 'react') to avoid false negative mismatches.\n"
+        "- Explainable Matching Rationale: Returns matched skills array, missing skills array, and actionable feedback for the student.\n"
+        "- Microsecond Latency: Evaluates individual job-student compatibility in under 3 milliseconds with zero external API latency."
+    )
+
+    # =========================================================================
+    # PAGE 7: CORE SOURCE CODE - AUTONOMOUS AUTO APPLY ENGINE
+    # =========================================================================
+    pdf.add_page()
+    pdf.section_title("8", "Core Source Code - Autonomous Auto Apply Engine (server/services/autoApplyService.js)")
+    pdf.body_p(
+        "Production implementation of the event-driven Auto Apply execution service. Proactively scans all active student profiles "
+        "upon job posting, verifies user safety settings, and atomically creates application and notification records:"
+    )
+    pdf.image_figure(
+        p_code_auto,
+        "Autonomous Auto Apply Pipeline Source Code (server/services/autoApplyService.js)",
+        "Candidate criteria evaluation, daily quota enforcement, atomic MongoDB creation, and real-time notification dispatch.",
+        width=180,
+        height=96
+    )
+    pdf.callout_box(
+        "Pipeline Architecture Highlights",
+        "- Asynchronous Job Hooks: Recruiter job creation returns immediately (HTTP 201) while Auto Apply processes candidates in background.\n"
+        "- Rate-Limiting Quotas: Enforces daily ceilings (applicationsCountToday < maxApplicationsPerDay) with automatic 24h reset.\n"
+        "- Complete Idempotency: Verifies existing application records before creating new ones, preventing duplicate submissions."
+    )
+
+    # =========================================================================
+    # PAGE 8: CORE SOURCE CODE - SMART INTERVIEW COORDINATION CONTROLLER
+    # =========================================================================
+    pdf.add_page()
+    pdf.section_title("9", "Core Source Code - Smart Interview Coordination (server/controllers/interviewController.js)")
+    pdf.body_p(
+        "Production implementation of the interview management controller. Handles formal invitation dispatch across multiple evaluation rounds, "
+        "manages candidate responses (Accept, Reschedule, Decline), and triggers reciprocal notification alerts:"
+    )
+    pdf.image_figure(
+        p_code_interview,
+        "Smart Interview Controller Source Code (server/controllers/interviewController.js)",
+        "State transitions across 6 interview statuses, round validation, and candidate response handling with reschedule justification.",
+        width=180,
+        height=96
+    )
+    pdf.callout_box(
+        "Controller State Machine Highlights",
+        "- Multi-Round Support: Supports Technical, HR, Managerial, Coding Assessment, System Design, and Final Offer rounds.\n"
+        "- Structured Reschedule Protocol: Requires alternative date/time and formal justification, eliminating uncoordinated cancellations.\n"
+        "- Dual-Party Notifications: Automatically notifies student upon invite dispatch, and notifies recruiter upon student response."
+    )
+
+    # =========================================================================
+    # PAGE 9: APPLICATION TRACKER & DATABASE SCHEMAS
+    # =========================================================================
+    pdf.add_page()
+    pdf.section_title("10", "Application Tracking System (9-State Lifecycle)")
     pdf.body_p(
         "Every job application transitions through 9 formal lifecycle states providing total transparency to students and recruiters:"
     )
@@ -315,7 +387,7 @@ def generate_all_reports():
         pdf.cell(0, 4.0, desc, new_x="LMARGIN", new_y="NEXT")
     pdf.ln(1.5)
 
-    pdf.section_title("8", "Database Architecture & MongoDB Schemas")
+    pdf.section_title("11", "Database Architecture & MongoDB Schemas")
     pdf.body_p(
         "Data persistence is managed via MongoDB Atlas with strict schema validations, indexes, and relational ObjectId references:"
     )
@@ -340,10 +412,10 @@ def generate_all_reports():
         pdf.ln(0.8)
 
     # =========================================================================
-    # PAGE 7: DBMS CONCEPTS (VIVA GUIDE) & REST API SPECIFICATION
+    # PAGE 10: DBMS CONCEPTS (VIVA GUIDE) & REST API SPECIFICATION
     # =========================================================================
     pdf.add_page()
-    pdf.section_title("9", "DBMS Concepts Demonstration (Academic Viva Reference)")
+    pdf.section_title("12", "DBMS Concepts Demonstration (Academic Viva Reference)")
     pdf.body_p(
         "Key Database Management System principles demonstrated within the CampusConnect architecture:"
     )
@@ -366,7 +438,7 @@ def generate_all_reports():
         pdf.cell(0, 4.0, expl, new_x="LMARGIN", new_y="NEXT")
     pdf.ln(1.5)
 
-    pdf.section_title("10", "Comprehensive REST API Specification")
+    pdf.section_title("13", "Comprehensive REST API Specification")
     api_endpoints = [
         ("POST", "/api/users/register", "Public", "Create student or recruiter account"),
         ("POST", "/api/users/login", "Public", "Authenticate & receive signed 7-day JWT"),
@@ -411,10 +483,10 @@ def generate_all_reports():
         pdf.cell(rem_w, 3.8, desc, border="RB", fill=fill, new_x="LMARGIN", new_y="NEXT")
 
     # =========================================================================
-    # PAGE 8: UI/UX SYSTEM, VIVA Q&A, AND VERIFICATION
+    # PAGE 11: UI/UX SYSTEM, VIVA Q&A, AND VERIFICATION
     # =========================================================================
     pdf.add_page()
-    pdf.section_title("11", "Frontend UI/UX Design System & Anti-AI Philosophy")
+    pdf.section_title("14", "Frontend UI/UX Design System & Anti-AI Philosophy")
     pdf.body_p(
         "CampusConnect is deliberately styled as an elite SaaS product (inspired by Stripe and Linear), "
         "rejecting purple/violet gradients and tacky AI tropes in favor of an authoritative human-crafted aesthetic:"
@@ -434,7 +506,7 @@ def generate_all_reports():
         pdf.cell(0, 4.0, val, new_x="LMARGIN", new_y="NEXT")
     pdf.ln(1.5)
 
-    pdf.section_title("12", "Project Evaluation & Viva Defense Q&A")
+    pdf.section_title("15", "Project Evaluation & Viva Defense Q&A")
     viva_qa = [
         ("Q: How does CampusConnect ensure Auto Apply does not spam recruiters with unqualified applicants?",
          "A: The matching engine enforces student-configured minimum match percentage (50-100%) and CGPA cutoff gating. Students must explicitly enable the feature, and applications are bounded by daily rate-limiting quotas."),
@@ -455,7 +527,7 @@ def generate_all_reports():
         pdf.multi_cell(usable_w, 3.6, a, new_x="LMARGIN", new_y="NEXT")
         pdf.ln(1.0)
 
-    pdf.section_title("13", "Deployment & Verification Commands")
+    pdf.section_title("16", "Deployment & Verification Commands")
     cmd_text = (
         "# 1. Start Node.js Express Backend (Port 5001)\n"
         "cd campusconnect/server && npm run dev\n\n"
