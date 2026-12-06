@@ -1,6 +1,6 @@
 const express = require("express");
 const router = express.Router();
-const { createJob, getAllJobs, getJobById, updateJob, deleteJob } = require("../controllers/jobController");
+const { createJob, getAllJobs, getJobById, updateJob, deleteJob } = require("../controllers/jobcontroller");
 const { protect, requireRole } = require("../middleware/auth");
 
 router.get("/", getAllJobs);

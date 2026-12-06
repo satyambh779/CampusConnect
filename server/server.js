@@ -6,7 +6,7 @@ const connectDB = require("./config/db");
 
 const userRoutes = require("./routes/userRoutes");
 const companyRoutes = require("./routes/companyRoutes");
-const jobRoutes = require("./routes/jobRoutes");
+const jobRoutes = require("./routes/jobroutes");
 const applicationRoutes = require("./routes/applicationRoutes");
 const autoApplyRoutes = require("./routes/autoApplyRoutes");
 const interviewRoutes = require("./routes/interviewRoutes");
