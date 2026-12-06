@@ -14,12 +14,24 @@ const notificationRoutes = require("./routes/notificationRoutes");
 
 const app = express();
 
-// Connect Database
-connectDB();
-
 // Middleware
 app.use(cors());
 app.use(express.json());
+
+// Ensure database connection is ready before handling API requests
+app.use("/api", async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    res.status(500).json({ message: "Database connection failed", error: error.message });
+  }
+});
+
+// Health check route
+app.get("/api/health", (req, res) => {
+  res.json({ status: "ok", message: "CampusConnect API is running" });
+});
 
 // Routes
 app.use("/api/users", userRoutes);
@@ -47,9 +59,14 @@ if (fs.existsSync(clientDist)) {
   });
 }
 
-// Start Server
+// Start Server in non-serverless environments
 const PORT = process.env.PORT || 5001;
+if (!process.env.VERCEL) {
+  connectDB().then(() => {
+    app.listen(PORT, () => {
+      console.log(`✅ Server running on port ${PORT}`);
+    });
+  });
+}
 
-app.listen(PORT, () => {
-  console.log(`✅ Server running on port ${PORT}`);
-});
+module.exports = app;
